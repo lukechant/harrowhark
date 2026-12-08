@@ -1,0 +1,47 @@
+body {
+    background-color: black;
+    color: white;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Georgia', serif;
+}
+
+#app_container {
+    text-align: center;
+}
+
+.mystery-text {
+    font-size: 5rem;
+    letter-spacing: 0.5rem;
+    text-transform: lowercase;
+    opacity: 0.8;
+    transition: opacity 2s ease-in-out, letter-spacing 2s ease-in-out;
+    cursor: default;
+    user-select: none;
+}
+
+/* A subtle pulse/glow effect or just a lingering mystery */
+@keyframes drift {
+    0% { opacity: 0.8; }
+    50% { opacity: 0.6; }
+    100% { opacity: 0.8; }
+}
+
+.mystery-text {
+    animation: drift 5s infinite ease-in-out;
+}
+
+/* Make it more mysterious: text that seems to fade into the void */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, black 90%);
+    pointer-events: none;
+}
