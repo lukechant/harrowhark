@@ -16,7 +16,7 @@ body {
 .mystery-text {
     font-size: 5rem;
     letter-spacing: 0.5rem;
-    text-transform: lowercase;
+    /* text-transform: lowercase; */
     opacity: 0.8;
     transition: opacity 2s ease-in-out, letter-spacing 2s ease-in-out;
     cursor: default;
@@ -77,9 +77,16 @@ body::after {
     letter-spacing: 0.3rem;
 }
 
-/* Homepage nav: nearly invisible until hovered or focused */
+/* Homepage nav: nearly invisible for 2 seconds, then fades in
+   (a small script adds the "visible" class). Hover/focus still
+   brightens it at any time. */
 .site-nav.ghost .nav-link {
     opacity: 0.05;
+    transition: opacity 0.6s ease;
+}
+
+.site-nav.ghost.visible .nav-link {
+    opacity: 0.9;
 }
 
 .site-nav.ghost .nav-link:hover,
