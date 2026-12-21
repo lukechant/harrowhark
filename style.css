@@ -45,3 +45,45 @@ body::after {
     background: radial-gradient(circle, transparent 20%, black 90%);
     pointer-events: none;
 }
+
+/* Site navigation — transparent, centered at the top */
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 1.5rem;
+    background: transparent;
+    z-index: 10;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-family: 'Georgia', serif;
+    text-transform: lowercase;
+    letter-spacing: 0.15rem;
+    opacity: 0.9;
+    transition: opacity 0.4s ease, letter-spacing 0.4s ease;
+    user-select: none;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    opacity: 1;
+    letter-spacing: 0.3rem;
+}
+
+/* Homepage nav: nearly invisible until hovered or focused */
+.site-nav.ghost .nav-link {
+    opacity: 0.05;
+}
+
+.site-nav.ghost .nav-link:hover,
+.site-nav.ghost .nav-link:focus-visible {
+    opacity: 1;
+    letter-spacing: 0.3rem;
+}
