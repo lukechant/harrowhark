@@ -1,3 +1,3 @@
-This is a thing.
+A website for Harrowhark.
 
-But what?
+Currently static, no set up required.
