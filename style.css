@@ -55,7 +55,7 @@ body::after {
     display: flex;
     justify-content: center;
     gap: 2.5rem;
-    padding: 1.5rem;
+    padding-top: 1.5rem;
     background: transparent;
     z-index: 10;
 }
@@ -64,7 +64,7 @@ body::after {
     color: white;
     text-decoration: none;
     font-family: 'Georgia', serif;
-    text-transform: lowercase;
+    /* text-transform: lowercase; */
     letter-spacing: 0.15rem;
     opacity: 0.9;
     transition: opacity 0.4s ease, letter-spacing 0.4s ease;
@@ -91,6 +91,31 @@ body::after {
 
 .site-nav.ghost .nav-link:hover,
 .site-nav.ghost .nav-link:focus-visible {
+    opacity: 1;
+    letter-spacing: 0.3rem;
+}
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+    color: white;
+}
+
+/* Contact links: white, Garamond with serif fallback */
+.contacts a {
+    color: white;
+    text-decoration: none;
+    font-family: 'Garamond', serif;
+    letter-spacing: 0.15rem;
+    opacity: 0.9;
+    transition: opacity 0.4s ease, letter-spacing 0.4s ease;
+    user-select: none;
+}
+
+.contacts a:hover,
+.contacts a:focus-visible {
     opacity: 1;
     letter-spacing: 0.3rem;
 }
