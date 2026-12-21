@@ -14,8 +14,10 @@ body {
 }
 
 .mystery-text {
-    font-size: 5rem;
-    letter-spacing: 0.5rem;
+    /* Scales with viewport: 2.5rem on phones → 5rem on desktop.
+       Letter-spacing is relative (em), so it shrinks with the font. */
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    letter-spacing: 0.1em;
     /* text-transform: lowercase; */
     opacity: 0.8;
     transition: opacity 2s ease-in-out, letter-spacing 2s ease-in-out;
