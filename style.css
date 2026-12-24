@@ -105,19 +105,57 @@ body::after {
     color: white;
 }
 
-/* Contact links: white, Garamond with serif fallback */
+/* Contact links: white, Garamond with serif fallback.
+   Instead of a plain underline, each link carries a thin gold rule that
+   draws itself left→right on hover/focus, plus an arrow that fades in. */
+.contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+    color: white;
+}
+
 .contacts a {
     color: white;
     text-decoration: none;
     font-family: 'Garamond', serif;
     letter-spacing: 0.15rem;
     opacity: 0.9;
-    transition: opacity 0.4s ease, letter-spacing 0.4s ease;
+    position: relative;
+    display: inline-block;
+    transition: opacity 0.4s ease, letter-spacing 0.4s ease, color 0.4s ease;
     user-select: none;
+}
+
+/* The underline: a hairline gold rule that grows in from the left. */
+.contacts a::after {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    right: 0.1rem;
+    bottom: -0.3rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #cfa05a 12%, #cfa05a 88%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.contacts a:hover::after,
+.contacts a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.contacts a:hover::before,
+.contacts a:focus-visible::before {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
 }
 
 .contacts a:hover,
 .contacts a:focus-visible {
+    color: #cfa05a;
     opacity: 1;
     letter-spacing: 0.3rem;
 }

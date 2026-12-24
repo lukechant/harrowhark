@@ -29,15 +29,15 @@ async function fetchPosts() {
           : [];
 
         // Extract excerpt from the article body
-        const bodyStart = html.indexOf('<body>');
-        let excerpt = '';
-        if (bodyStart !== -1) {
-          const bodyContent = html.substring(bodyStart);
-          const articleMatch = bodyContent.match(/<article[^>]*>([\s\S]*?)<\/article>/);
-          if (articleMatch) excerpt = articleMatch[1];
-        }
+        // const bodyStart = html.indexOf('<body>');
+        // let excerpt = '';
+        // if (bodyStart !== -1) {
+        //   const bodyContent = html.substring(bodyStart);
+        //   const articleMatch = bodyContent.match(/<article[^>]*>([\s\S]*?)<\/article>/);
+        //   if (articleMatch) excerpt = articleMatch[1];
+        // }
 
-        return { title, date: dateMatch ? dateMatch[1] : title, tags, excerpt, file, html };
+        return { title, date: dateMatch ? dateMatch[1] : title, tags, file, html };
       });
 
     allPosts = await Promise.all(allPosts);
@@ -64,8 +64,6 @@ function renderPosts() {
           '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' +
             '<div class="post-date">' + formatDate(post.date) + '</div>' +
             '<h2 style="color: white;">' + escapeHtml(post.title) + '</h2>' +
-            '<p style="color: rgba(255,255,255,0.8); line-height: 1.6;">' +
-              escapeHtml(post.excerpt || post.html.substring(0, 150)) + '...</p>' +
           '</a>' +
         '</div>'
       );
@@ -101,9 +99,7 @@ if (searchInput) {
 
     const filtered = allPosts.filter((post) => {
       const matchesTitle = post.title.toLowerCase().includes(term);
-      const matchesContent = post.excerpt && (
-        post.excerpt.toLowerCase().includes(term) || post.html.toLowerCase().includes(term)
-      );
+      const matchesContent = post.html.toLowerCase().includes(term);
       return matchesTitle || matchesContent;
     });
 
@@ -119,8 +115,6 @@ if (searchInput) {
                 '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' +
                   '<div class="post-date">' + formatDate(post.date) + '</div>' +
                   '<h2 style="color: white;">' + escapeHtml(post.title) + '</h2>' +
-                  '<p style="color: rgba(255,255,255,0.8); line-height: 1.6;">' +
-                    escapeHtml(post.excerpt || post.html.substring(0, 150)) + '...</p>' +
                 '</a>' +
               '</div>'
             );
